@@ -189,12 +189,23 @@ Install a text editor
 apt-get install -y vim
 ```
 
+Set the root password
+```bash
+passwd
+```
+
+## Install the bootloader
 Create the efi filesystem
 ```bash
 mkdir -p /boot/efi/grub
 apt install --yes \
     grub-efi-amd64 grub-efi-amd64-signed linux-image-generic \
     shim-signed zfs-initramfs zsys
+```
+* Ignore any error messages saying Module zfs not found and couldn't connect to zsys daemon. The first seems to occur due to a version mismatch between the Live CD kernel and the chroot environment, but this is irrelevant since the module is already loaded. The second may be caused by the first but either way is irrelevant since zed is started manually later.
+
+Since we are not in a dual boot system, we can remove the `os-prober`.
+```bash
 apt purge --yes os-prober
 ```
 
