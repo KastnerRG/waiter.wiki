@@ -14,7 +14,7 @@ sudo apt-get install -y debootstrap arch-install-scripts zfsutils-linux
 ## Prepare the disks
 On the primary drive, we will add a specific partition to be our boot partition and fill the remainder of the drive with a ZFS partition.  Each of the remaining drives will have a ZFS partition that takes the remaining disk.  The final disk will be left untouched as it has our technician OS.
 
-On `/dev/nvme0n1`, we will add the `efi` partition.
+On `/dev/nvme0n1`, we will add the efi partition.
 ```bash
 sudo fdisk /dev/nvme0n1
 g
