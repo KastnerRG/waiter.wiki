@@ -122,12 +122,14 @@ sudo mkdir /mnt/home
 ```
 
 ## Mount the efi file system
+The following commands will mount the partitions in preparation for installing Ubuntu to them.
 ```bash
 sudo mkdir /mnt/boot
 sudo mount /dev/disk/by-label/boot /mnt/boot
 ```
 
 ## Mount tmpsfs
+This is a required part of the install of Ubuntu.  It is necessary to store lock files.
 ```bash
 sudo mkdir /mnt/run
 sudo mount -t tmpfs tmpfs /mnt/run
@@ -135,6 +137,7 @@ sudo mkdir /mnt/run/lock
 ```
 
 ## Install the operating system
+This installs the basic operating system.  `/etc/fstab` or bootloaders are not setup during this.
 ```
 sudo debootstrap noble /mnt 
 ```
