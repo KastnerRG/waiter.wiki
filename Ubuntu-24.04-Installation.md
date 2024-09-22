@@ -12,13 +12,7 @@ sudo apt-get install -y debootstrap arch-install-scripts zfsutils-linux
 ```
 
 ## Prepare the disks
-Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS Pool.  We will then leverage multiple subpools to allow us to snapshot and restore the machine.  The pools are configured as follows
-
-* `zpool`
-  * `zpool/root` mounted to `/`
-  * `zpool/home` mounted to `/home`
-
-To prepare the disks we will execute the following:
+On the primary drive, we will add a specific partition to be our boot partition and fill the remainder of the drive with a ZFS partition.  Each of the remaining drives will have a ZFS partition that takes the remaining disk.  The final disk will be left untouched as it has our technician OS.
 
 On `/dev/nvme0n1`, we will add the `efi` partition.
 ```bash
@@ -78,6 +72,13 @@ nvme0n1                   259:3    0  3.6T  0 disk
 ├─nvme0n1p1               259:13   0    1G  0 part
 └─nvme0n1p2               259:14   0  3.6T  0 part
 ```
+
+## Create the ZFS Pools
+Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS Pool.  We will then leverage multiple subpools to allow us to snapshot and restore the machine.  The pools are configured as follows
+
+* `zpool`
+  * `zpool/root` mounted to `/`
+  * `zpool/home` mounted to `/home`
 
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
