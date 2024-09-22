@@ -8,7 +8,7 @@ To perform the installation, we will be leveraging `debootstrap` and a few of th
 ## Prepare the technician operating system
 Execute the following command to ensure that the dependencies are installed
 ```bash
-sudo apt-get install -y debootstrap arch-install-scripts
+sudo apt-get install -y debootstrap arch-install-scripts zfsutils-linux
 ```
 
 ## Prepare the disks
@@ -16,7 +16,68 @@ Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS 
 
 * `zpool`
   * `zpool/root` mounted to `/`
-  * `zpool/home` mounted to `/home` 
+  * `zpool/home` mounted to `/home`
+
+To prepare the disks we will execute the following:
+
+On `/dev/nvme0n1`, we will add the `efi` partition.
+```bash
+sudo fdisk /dev/nvme0n1
+g
+n
+<enter>
+<enter>
++1G
+t
+1
+n
+<enter>
+<enter>
+<enter>
+w
+```
+
+On `/dev/nvme1n1` we will create one partition that spans the entire disk
+```bash
+sudo fdisk /dev/nvme1n1
+g
+n
+<enter>
+<enter>
+<enter>
+w
+```
+
+
+On `/dev/nvme2n1` we will create one partition that spans the entire disk
+```bash
+sudo fdisk /dev/nvme2n1
+g
+n
+<enter>
+<enter>
+<enter>
+w
+```
+
+Finally, we will leave `/dev/nvme3n1` untouched since it has the OS we are using to install.  My `lsblk` produces the following result:
+```
+NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    1    0B  0 disk
+sr0                        11:0    1 1024M  0 rom
+nvme1n1                   259:0    0  3.6T  0 disk
+└─nvme1n1p1               259:10   0  3.6T  0 part
+nvme2n1                   259:1    0  3.6T  0 disk
+└─nvme2n1p1               259:9    0  3.6T  0 part
+nvme3n1                   259:2    0  3.6T  0 disk
+├─nvme3n1p1               259:6    0    1G  0 part /boot/efi
+├─nvme3n1p2               259:7    0    2G  0 part /boot
+└─nvme3n1p3               259:8    0  3.6T  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0  100G  0 lvm  /
+nvme0n1                   259:3    0  3.6T  0 disk
+├─nvme0n1p1               259:13   0    1G  0 part
+└─nvme0n1p2               259:14   0  3.6T  0 part
+```
 
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
