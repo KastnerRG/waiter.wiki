@@ -134,6 +134,11 @@ sudo mount -t tmpfs tmpfs /mnt/run
 sudo mkdir /mnt/run/lock
 ```
 
+## Install the operating system
+```
+sudo debootstrap noble /mnt 
+```
+
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
 * https://nixos.wiki/wiki/ZFS
