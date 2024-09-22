@@ -142,6 +142,62 @@ This installs the basic operating system.  `/etc/fstab` or bootloaders are not s
 sudo debootstrap noble /mnt 
 ```
 
+Configure the hostname
+```bash
+echo "waiter" | sudo tee /mnt/etc/hostname
+```
+
+Assuming you are using an installed instance of Ubuntu 24.04, you can copy the existing sources to the new install.
+```bash
+sudo cp /etc/apt/sources.list /mnt/etc/apt/sources.list
+sudo cp -r /etc/apt/sources.list.d /mnt/etc/apt
+```
+
+Configure the network adapters by running `sudo vim /mnt/etc/netplan/01-netcfg.yaml` and setting the content to
+```
+network:
+  version: 2
+  ethernet:
+    eno1np0:
+      dhcp4: true
+    eno2np1:
+      dhcp4: true
+```
+
+## Chroot into the new system
+```bash
+sudo mount --make-private --rbind /dev  /mnt/dev
+sudo mount --make-private --rbind /proc /mnt/proc
+sudo mount --make-private --rbind /sys  /mnt/sys
+sudo chroot /mnt /bin/bash
+```
+
+## Configure the system
+Update the system
+```bash
+apt-get update
+apt-get upgrade -y
+```
+
+Ensure that `en_US.UTF-8` is available.
+```bash
+dpkg-reconfigure locales tzdata keyboard-configuration console-setup
+```
+
+Install a text editor
+```bash
+apt-get install -y vim
+```
+
+Create the efi filesystem
+```bash
+mkdir -p /boot/efi/grub
+apt install --yes \
+    grub-efi-amd64 grub-efi-amd64-signed linux-image-generic \
+    shim-signed zfs-initramfs zsys
+apt purge --yes os-prober
+```
+
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
 * https://nixos.wiki/wiki/ZFS
