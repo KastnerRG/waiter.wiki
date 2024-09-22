@@ -73,6 +73,12 @@ nvme0n1                   259:3    0  3.6T  0 disk
 └─nvme0n1p2               259:14   0  3.6T  0 part
 ```
 
+Finally, format the efi partition.
+
+```bash
+sudo mkfs.fat -F 32 -n boot /dev/nvme0n1p1
+```
+
 ## Create the ZFS Pools
 Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS Pool.  We will then leverage multiple subpools to allow us to snapshot and restore the machine.  The pools are configured as follows
 
