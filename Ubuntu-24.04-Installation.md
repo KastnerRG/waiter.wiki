@@ -209,6 +209,48 @@ Since we are not in a dual boot system, we can remove the `os-prober`.
 apt purge --yes os-prober
 ```
 
+Update the initramfs
+```bash
+update-initramfs -c -k all
+```
+
+Disable memory zeroing.  This addresses a bug with ZFS expecting behavior of an earlier 5.x Linux kernel:
+```
+vim /etc/default/grub
+# Add init_on_alloc=0 to: GRUB_CMDLINE_LINUX_DEFAULT
+# Save and quit (or see the next step).
+update-grub
+```
+
+Install grub
+```bash
+grub-install --target=x86_64-efi --efi-directory=/boot/efi \
+    --bootloader-id=ubuntu --recheck --no-floppy
+```
+
+## Configuration
+To allow further configuration, let's enable ssh
+```bash
+apt-get install -y openssh-server
+
+vim /etc/ssh/sshd_config
+# Set: PermitRootLogin yes
+```
+
+## Get ready to reboot into the new system
+First, exit the chroot with `exit`.
+
+The delete the bootloader from our technician system.  We will not be using it any further.
+```bash
+sudo rm -rf /boot/efi/EFI/ubuntu
+```
+
+Lastly, reboot into the new system
+```bash
+sudo reboot
+```
+
+
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
 * https://nixos.wiki/wiki/ZFS
