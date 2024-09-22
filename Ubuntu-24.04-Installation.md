@@ -17,3 +17,8 @@ Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS 
 * `zpool`
   * `zpool/root` mounted to `/`
   * `zpool/home` mounted to `/home` 
+
+## References
+* https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
+* https://nixos.wiki/wiki/ZFS
+* https://openzfs.github.io/openzfs-docs/Getting%20Started/Ubuntu/Ubuntu%2022.04%20Root%20on%20ZFS.html
