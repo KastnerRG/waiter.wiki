@@ -111,6 +111,16 @@ NAME    SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  AL
 zpool  10.9T   828K  10.9T        -         -     0%     0%  1.00x    ONLINE  /mnt
 ```
 
+To create the datasets
+```bash
+sudo zfs create -o mountpoint=legacy zpool/root
+sudo zfs create -o mountpoint=legacy zpool/home
+
+sudo mkdir -p /mnt/root
+sudo mount -t zfs zpool/root /mnt
+sudo mkdir /mnt/home
+```
+
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
 * https://nixos.wiki/wiki/ZFS
