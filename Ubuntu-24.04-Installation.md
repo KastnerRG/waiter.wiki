@@ -1,0 +1,12 @@
+# Ubuntu 24.04 Installation Guide
+Due to the exotic configuration of this server, it will be necessary to perform the Ubuntu install manually as the Ubuntu 24.04 server installer does not support ZFS.
+
+To support this, you must have a Linux environment to boot into.  This can be a Linux live disk or an installation on a disk. For this guide, I have Ubuntu Server 24.04 installed on `/dev/nvme3n1`.
+
+To perform the installation, we will be leveraging `debootstrap` and a few of the Arch Linux install tools.
+
+## Preparation
+Execute the following command to ensure that the dependencies are installed
+```bash
+sudo apt-get install -y debootstrap arch-install-scripts
+```
