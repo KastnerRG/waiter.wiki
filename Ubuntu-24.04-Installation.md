@@ -5,8 +5,15 @@ To support this, you must have a Linux environment to boot into.  This can be a 
 
 To perform the installation, we will be leveraging `debootstrap` and a few of the Arch Linux install tools.
 
-## Preparation
+## Prepare the technician operating system
 Execute the following command to ensure that the dependencies are installed
 ```bash
 sudo apt-get install -y debootstrap arch-install-scripts
 ```
+
+## Prepare the disks
+Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS Pool.  We will then leverage multiple subpools to allow us to snapshot and restore the machine.  The pools are configured as follows
+
+* `zpool`
+  * `zpool/root` mounted to `/`
+  * `zpool/home` mounted to `/home` 
