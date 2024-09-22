@@ -86,6 +86,31 @@ Since Waiter has four NVME SSDs, we will stripe them together into a single ZFS 
   * `zpool/root` mounted to `/`
   * `zpool/home` mounted to `/home`
 
+Create the main pool:
+```bash
+sudo zpool create \
+    -o ashift=12 \
+    -o autotrim=on \
+    -O acltype=posixacl -O xattr=sa -O dnodesize=auto \
+    -O compression=lz4 \
+    -O normalization=formD \
+    -O relatime=on \
+    -O canmount=off -O mountpoint=/ -R /mnt \
+    zpool /dev/nvme0n1p2
+```
+
+Add two of the other drives to `zpool`
+```bash
+sudo zpool add zpool /dev/nvme1n1p1
+sudo zpool add zpool /dev/nvme2n1p1
+```
+
+Confirm the size of the pool using `zpool list`.  The results should look like
+```
+NAME    SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
+zpool  10.9T   828K  10.9T        -         -     0%     0%  1.00x    ONLINE  /mnt
+```
+
 ## References
 * https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS
 * https://nixos.wiki/wiki/ZFS
