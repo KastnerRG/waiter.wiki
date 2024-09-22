@@ -95,7 +95,7 @@ sudo zpool create \
     -O compression=lz4 \
     -O normalization=formD \
     -O relatime=on \
-    -O canmount=off -O mountpoint=/ -R /mnt \
+    -O canmount=off -O mountpoint=none \
     zpool /dev/nvme0n1p2
 ```
 
