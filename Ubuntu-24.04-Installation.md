@@ -116,9 +116,22 @@ To create the datasets
 sudo zfs create -o mountpoint=legacy zpool/root
 sudo zfs create -o mountpoint=legacy zpool/home
 
-sudo mkdir -p /mnt/root
+sudo mkdir -p /mnt
 sudo mount -t zfs zpool/root /mnt
 sudo mkdir /mnt/home
+```
+
+## Mount the efi file system
+```bash
+sudo mkdir /mnt/boot
+sudo mount /dev/disk/by-label/boot /mnt/boot
+```
+
+## Mount tmpsfs
+```bash
+sudo mkdir /mnt/run
+sudo mount -t tmpfs tmpfs /mnt/run
+sudo mkdir /mnt/run/lock
 ```
 
 ## References
