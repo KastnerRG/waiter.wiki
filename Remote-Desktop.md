@@ -18,3 +18,7 @@
 8. At the prompt, enter your password.
 
 ![image](https://github.com/user-attachments/assets/06375c5e-ee32-408f-b08b-71f02bc646de)
+
+# Connecting for non-VPN users
+1. `ssh -L 3390:localhost:3389 user@waiter.ucsd.edu`
+2. RDP to `localhost:3390`
