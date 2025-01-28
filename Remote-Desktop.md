@@ -22,3 +22,5 @@
 # Connecting for non-VPN users
 1. `ssh -L 3390:localhost:3389 user@waiter.ucsd.edu`
 2. RDP to `localhost:3390`
+3. Enter your username into the `Username` field.  Do not append `@waiter.ucsd.edu`.
+4. Enter your password.
